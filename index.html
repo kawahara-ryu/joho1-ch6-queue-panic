@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ねこコンビニ 行列パニック｜レトロCRTレジ防衛シミュレータ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- CRT蛍光グリーン上部ステータス＆固定ヘッダー -->
+    <header class="top-header">
+        <div class="crt-arcade-hud" aria-label="アーケードCRTスコアバー">
+            <div class="crt-hud-cell">
+                <span class="crt-hud-lbl">1UP SCORE</span>
+                <strong class="crt-hud-val" id="crt-score-val">000000</strong>
+            </div>
+            <div class="crt-hud-cell">
+                <span class="crt-hud-lbl">HIGH SCORE</span>
+                <strong class="crt-hud-val amber" id="crt-hiscore-val">010000</strong>
+            </div>
+            <div class="crt-hud-cell">
+                <span class="crt-hud-lbl">DEFENSE</span>
+                <strong class="crt-hud-val" id="crt-status-val">STANDBY</strong>
+            </div>
+            <div class="crt-hud-cell">
+                <span class="crt-hud-lbl">CREDIT</span>
+                <strong class="crt-hud-val cyan">99</strong>
+            </div>
+        </div>
+
+        <div class="top-header-inner">
+            <div class="brand-wrap">
+                <span class="brand-badge">6章・CRTレジ防衛</span>
+                <h1 class="brand-title">👾 ねこコンビニ 行列パニック</h1>
+            </div>
+            <div class="header-controls">
+                <button type="button" id="btn-home" class="ctrl-btn">🏠 表紙</button>
+                <button type="button" id="btn-tora" class="ctrl-btn btn-guide">📘 虎の巻</button>
+                <button type="button" id="btn-bgm" class="ctrl-btn" aria-pressed="false">🎵 BGM: OFF</button>
+                <button type="button" id="btn-se" class="ctrl-btn is-on" aria-pressed="true">🔊 SE: ON</button>
+            </div>
+        </div>
+
+        <nav class="phase-stepper" id="phase-stepper" aria-label="シミュレーション進捗">
+            <button type="button" class="step-pill active" data-step="phase1">W1 🎲 乱数＆累積</button>
+            <button type="button" class="step-pill" data-step="phase2" disabled>W2 📈 レジ1台＆ガント</button>
+            <button type="button" class="step-pill" data-step="phase3" disabled>W3 ⚖️ 並列vsフォーク</button>
+            <button type="button" class="step-pill" data-step="phase4">W4 📝 定期試験ドリル</button>
+            <button type="button" class="step-pill" data-step="phase5" disabled>BOSS 🎓 昇進試験8問</button>
+        </nav>
+        <!-- インベーダー筐体リスペクトの蛍光グリーン防衛ライン -->
+        <div class="crt-defense-line" aria-hidden="true"><div class="crt-defense-fill" id="crt-defense-fill" style="width:20%"></div></div>
+    </header>
+
+    <main class="app-main">
+        <!-- ========== 表紙（タイトル画面：PC 1280×800 1画面収まりCRT筐体） ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="mart-card crt-cabinet-card">
+                <div class="crt-title-marquee">
+                    <span>👾 INSERT COIN // 24H MAGURO-MART DEFENSE</span>
+                    <span>INFO-I CHAPTER 6 QUEUE SIMULATOR</span>
+                </div>
+
+                <div class="title-head">
+                    <h1>ねこコンビニ 行列パニック</h1>
+                    <p class="title-sub">乱数・累積確率・ガントチャート・並列vsフォーク並び ―― 押し寄せる行列の波をレジ防衛線で捌け！</p>
+                </div>
+
+                <div class="title-split">
+                    <div class="hero-banner-wrap">
+                        <img src="./hero_mart.svg" alt="24H まぐろマート 行列パニック">
+                        <span class="hero-overlay-tag">👾 24H まぐろマート：待ち行列シミュレーション</span>
+                    </div>
+
+                    <div class="title-info-col">
+                        <div class="duo-intro">
+                            <div class="char-bubble">
+                                <img class="char-avatar" src="./avatar_clerk.svg" alt="バイト店長ねこ">
+                                <div>
+                                    <div class="char-name">🏪 1P バイト店長ねこ（時給1,100円ワンオペ）</div>
+                                    <p class="char-line">特売おにぎりの日にワンオペは無理だニャ…シミュレーションでレジ増設を説得して帰るニャ…</p>
+                                </div>
+                            </div>
+                            <div class="char-bubble boss">
+                                <img class="char-avatar" src="./avatar_boss.svg" alt="常連ボス白猫ドン・シロ">
+                                <div>
+                                    <div class="char-name">😼 WAVE BOSS 常連猫ドン・シロ</div>
+                                    <p class="char-line">おい店長！列が進まんぞ！特売まぐろペーストが売り切れる前にさっさとレジを開けんか！</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="phase-map-grid">
+                            <div class="phase-map-item"><span>🎲</span>WAVE 1<br>乱数＆累積</div>
+                            <div class="phase-map-item"><span>📈</span>WAVE 2<br>レジ1台</div>
+                            <div class="phase-map-item"><span>⚖️</span>WAVE 3<br>並列vs1列</div>
+                            <div class="phase-map-item"><span>📝</span>WAVE 4<br>試験ドリル</div>
+                            <div class="phase-map-item"><span>🎓</span>FINAL<br>昇進8問</div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-start-game" class="btn-primary pulse-cta">👾 GAME START（WAVE 1へ）</button>
+                            <button type="button" id="btn-direct-drill" class="btn-lime">📝 定期試験ドリル直行</button>
+                            <button type="button" id="btn-title-tora" class="btn-secondary">📘 虎の巻</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== フェーズ①：乱数スロット ＆ 累積確率表（＋一様乱数の範囲変換） ========== -->
+        <section id="screen-phase1" class="screen">
+            <div class="mart-card">
+                <div class="phase-head">
+                    <span class="phase-tag">WAVE 01 // RNG SCANNER</span>
+                    <h2 class="phase-title">乱数ガチャ ＆ 累積確率表（＋乱数変換）</h2>
+                    <span class="phase-sub-badge" id="p1-sub-badge">STEP 1/2：累積確率（0/3人）</span>
+                </div>
+
+                <div class="talk-strip" id="p1-talk">
+                    <img id="p1-avatar" src="./avatar_clerk.svg" alt="バイト店長ねこ">
+                    <div>
+                        <div class="talk-meta" id="p1-speaker">🏪 バイト店長ねこ</div>
+                        <p class="talk-text" id="p1-line">まずは一様乱数（0.000〜0.999）を回して、右の累積確率表から客の「到着間隔」を3人分割り出すニャ！</p>
+                    </div>
+                </div>
+
+                <div id="p1-stepA-area" class="two-col">
+                    <div>
+                        <div class="pos-slot-box">
+                            <div style="font-size:0.82rem; font-weight:800; color:#86efac;">
+                                🎰 客 <span id="p1-cust-num">1</span> 人目の乱数ジェネレータ（0以上1未満）
+                            </div>
+                            <div class="pos-led" id="p1-slot-led">R = 0.000</div>
+                            <button type="button" id="btn-p1-roll" class="btn-primary pulse-cta">🎲 乱数スロットを回す！</button>
+                        </div>
+
+                        <div class="panel-box">
+                            <div style="font-size:0.88rem; font-weight:900; margin-bottom:6px;">
+                                🎯 乱数 <code id="p1-rand-label">?.???</code> に対応する到着間隔の中央値は？
+                            </div>
+                            <div class="choice-grid" id="p1-choice-grid">
+                                <button type="button" class="choice-btn" data-val="5" disabled>5秒</button>
+                                <button type="button" class="choice-btn" data-val="15" disabled>15秒</button>
+                                <button type="button" class="choice-btn" data-val="30" disabled>30秒</button>
+                                <button type="button" class="choice-btn" data-val="50" disabled>50秒</button>
+                            </div>
+                            <div class="feedback-box" id="p1-feedbackA"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <h3 style="margin:0 0 8px; font-size:0.94rem;">📋 累積確率表（教科書p.184モデル）</h3>
+                        <div class="table-wrap">
+                            <table class="mart-table">
+                                <thead>
+                                    <tr>
+                                        <th>到着間隔</th>
+                                        <th>中央値</th>
+                                        <th>確率</th>
+                                        <th>累積確率の範囲</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="p1-row-0"><td>0〜10秒</td><td><strong>5秒</strong></td><td>0.05</td><td>0.000 以上 0.050 未満</td></tr>
+                                    <tr id="p1-row-1"><td>10〜20秒</td><td><strong>15秒</strong></td><td>0.21</td><td>0.050 以上 0.260 未満</td></tr>
+                                    <tr id="p1-row-2"><td>20〜40秒</td><td><strong>30秒</strong></td><td>0.38</td><td>0.260 以上 0.640 未満</td></tr>
+                                    <tr id="p1-row-3"><td>40〜60秒</td><td><strong>50秒</strong></td><td>0.36</td><td>0.640 以上 1.000 未満</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="margin-top:10px; font-size:0.8rem; font-weight:800; color:var(--ink-soft);">
+                            📊 生成済みデータ（<span id="p1-done-count">0</span> / 3人）
+                        </div>
+                        <div class="chip-row" id="p1-chips">
+                            <span style="font-size:0.78rem; color:var(--muted);">まだありません</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="p1-stepB-area" style="display:none;">
+                    <div class="mission-box">
+                        🧮 <strong>STEP 2/2（共通テスト模試・頻出計算）：</strong>0以上1未満の乱数 <code>R</code> を「60秒以上 110秒未満の整数」に変換する式は <span class="tora-formula">floor(50 × R + 60)</span> です（<code>floor</code> は小数点以下切り捨て）。<br>
+                        では、<strong><code>R = 0.40</code> のとき会計時間は何秒になる？</strong>
+                    </div>
+                    <div class="choice-grid" id="p1-convert-opts"></div>
+                    <div class="feedback-box" id="p1-feedbackB"></div>
+                    <div class="btn-row" id="p1-next-row" style="display:none;">
+                        <button type="button" id="btn-to-phase2" class="btn-primary pulse-cta">📈 WAVE 2（レジ1台＆ガントチャート）へ →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== フェーズ②：レジ1台リアルタイム行列シミュレータ ========== -->
+        <section id="screen-phase2" class="screen">
+            <div class="mart-card">
+                <div class="phase-head">
+                    <span class="phase-tag">WAVE 02 // REGISTER DEFENSE</span>
+                    <h2 class="phase-title">レジ1台シミュレーション（表・ガント・行列人数グラフ）</h2>
+                    <span class="phase-sub-badge">教科書p.186完全連動</span>
+                </div>
+
+                <div class="talk-strip" id="p2-talk">
+                    <img id="p2-avatar" src="./avatar_clerk.svg" alt="バイト店長ねこ">
+                    <div>
+                        <div class="talk-meta" id="p2-speaker">🏪 バイト店長ねこ</div>
+                        <p class="talk-text" id="p2-line">レジ1台（通常30秒）で8人分を回してみるニャ！5人目に「ボクバナナ大家族（会計120秒）」が来る予感がするニャ…</p>
+                    </div>
+                </div>
+
+                <div class="btn-row" style="justify-content:flex-start; margin-top:0; margin-bottom:12px;">
+                    <button type="button" id="btn-p2-auto" class="btn-primary pulse-cta">▶ 自動シミュレーション開始</button>
+                    <button type="button" id="btn-p2-step" class="btn-lime">⏭ 1人ずつ進める</button>
+                    <button type="button" id="btn-p2-instant" class="btn-secondary">⚡ 最後まで一気に実行</button>
+                    <button type="button" id="btn-p2-reset" class="btn-secondary">🔄 リセット</button>
+                </div>
+
+                <!-- CRTレジ防衛ライン＆イライラ警報モニター -->
+                <div class="store-live-bar">
+                    <div class="store-live-head">
+                        <span>👾 CRT RADAR // 24H まぐろマート（レジ1台ワンオペ防衛線）</span>
+                        <span>
+                            😾 客イライラ度：
+                            <span class="anger-bar-bg"><span class="anger-bar-fill" id="p2-anger-fill"></span></span>
+                            <span id="p2-anger-label">😸 平和</span>
+                        </span>
+                    </div>
+                    <div class="queue-stage" id="p2-queue-stage">
+                        <div class="register-box">📟 REG-01<br>処理30秒</div>
+                        <span style="font-size:0.82rem; font-weight:800; color:#86efac;">▶ ボタンを押してレジ防衛戦を開始せよ！</span>
+                    </div>
+                </div>
+
+                <div class="canvas-frame">
+                    <canvas id="canvas-p2-charts" width="880" height="390"></canvas>
+                    <div class="canvas-caption">上段：ガントチャート（オレンジ＝待ち時間／緑＝レジ処理時間） ／ 下段：同時刻に並んでいる「待ち行列の長さ（人数）」</div>
+                </div>
+
+                <div class="table-wrap" style="margin-bottom:12px;">
+                    <table class="mart-table" id="p2-sim-table">
+                        <thead>
+                            <tr>
+                                <th>客</th>
+                                <th>到着間隔</th>
+                                <th>到着時刻</th>
+                                <th>レジ状態</th>
+                                <th>開始時刻</th>
+                                <th>処理時間</th>
+                                <th>終了時刻</th>
+                                <th>待ち時間</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p2-table-body">
+                            <tr><td colspan="8" style="color:var(--muted);">シミュレーションを実行すると1人ずつ記録されます</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="p2-quiz-area" style="display:none;">
+                    <div class="mission-box" id="p2-quiz-prompt">
+                        🚨 <strong>大行列発生！</strong> 到着間隔より処理時間のほうが長い客（ボクバナナ大家族など）が割り込むと、後ろの客の待ち時間はどうなる？
+                    </div>
+                    <div class="choice-grid single-col" id="p2-quiz-opts"></div>
+                    <div class="feedback-box" id="p2-feedback"></div>
+                    <div class="btn-row" id="p2-next-row" style="display:none;">
+                        <button type="button" id="btn-to-phase3" class="btn-primary pulse-cta">⚖️ WAVE 3（本物の並列vsフォーク実験）へ →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== フェーズ③：本物の並列並び vs フォーク並び ＆ 経営最適化ラボ ========== -->
+        <section id="screen-phase3" class="screen">
+            <div class="mart-card">
+                <div class="phase-head">
+                    <span class="phase-tag">WAVE 03 // 100-WAVE BENCHMARK</span>
+                    <h2 class="phase-title">本物の100人計算！並列並び vs フォーク並び ＆ 経営最適化</h2>
+                    <span class="phase-sub-badge" id="p3-sub-badge">2025プレ共通テスト模試 第2問B対応</span>
+                </div>
+
+                <div class="talk-strip boss" id="p3-talk">
+                    <img id="p3-avatar" src="./avatar_boss.svg" alt="常連ボス猫">
+                    <div>
+                        <div class="talk-meta" id="p3-speaker">😼 常連ボス猫 ドン・シロ</div>
+                        <p class="talk-text" id="p3-line">レジごとに並ぶ「並列並び」と、1列で待つ「フォーク並び」って何が違うんだ？本当に計算して比べてみろ！</p>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="panel-box">
+                        <div style="font-size:0.84rem; font-weight:900;">🏪 レジ台数（増設コスト：+1台ごとに10,000円）</div>
+                        <div class="toggle-group" id="p3-reg-group">
+                            <button type="button" class="seg-btn" data-reg="1">レジ1台 (0円)</button>
+                            <button type="button" class="seg-btn active" data-reg="2">レジ2台 (1万円)</button>
+                            <button type="button" class="seg-btn" data-reg="3">レジ3台 (2万円)</button>
+                        </div>
+
+                        <div style="font-size:0.84rem; font-weight:900;">🚶 先頭→レジへの移動時間（フォーク並びモデル改良）</div>
+                        <div class="toggle-group" id="p3-move-group">
+                            <button type="button" class="seg-btn active" data-move="0">移動0秒（基本モデル）</button>
+                            <button type="button" class="seg-btn" data-move="5">移動+5秒（現実改良）</button>
+                        </div>
+
+                        <div class="btn-row" style="justify-content:flex-start; margin-top:6px;">
+                            <button type="button" id="btn-p3-run" class="btn-primary pulse-cta">⚡ 100人同時シミュレーション実行！</button>
+                            <button type="button" id="btn-p3-reseed" class="btn-secondary">🎲 別の日(乱数変更)</button>
+                        </div>
+
+                        <div class="kpi-compare-grid">
+                            <div class="kpi-col">
+                                <h4>👥 並列並び（レジごと）</h4>
+                                <div class="kpi-line"><span>平均待ち時間</span><span class="kpi-num" id="kpi-par-avg">---</span></div>
+                                <div class="kpi-line"><span>最大待ち時間</span><span class="kpi-num" id="kpi-par-max">---</span></div>
+                                <div class="kpi-line"><span>ばらつき(SD)</span><span class="kpi-num" id="kpi-par-sd">---</span></div>
+                                <div class="kpi-line"><span>順番追い越し回数</span><span class="kpi-num" id="kpi-par-inv">---</span></div>
+                            </div>
+                            <div class="kpi-col fork">
+                                <h4>🔀 フォーク並び（1列）</h4>
+                                <div class="kpi-line"><span>平均待ち時間</span><span class="kpi-num" id="kpi-fork-avg">---</span></div>
+                                <div class="kpi-line"><span>最大待ち時間</span><span class="kpi-num" id="kpi-fork-max">---</span></div>
+                                <div class="kpi-line"><span>ばらつき(SD)</span><span class="kpi-num" id="kpi-fork-sd">---</span></div>
+                                <div class="kpi-line"><span>順番追い越し回数</span><span class="kpi-num" id="kpi-fork-inv">---</span></div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.78rem; font-weight:800; color:var(--ink-soft);" id="p3-cost-note">
+                            💡 まずは「100人同時シミュレーション実行！」を押して、平均とばらつきの違いを観察しよう！
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="canvas-frame">
+                            <canvas id="canvas-p3-hist" width="520" height="310"></canvas>
+                            <div class="canvas-caption">所要時間の度数分布（オレンジ＝並列並び：平たくバラつく ／ ティール＝フォーク並び：山型で公平！）</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="p3-quiz-wrap" style="display:none; margin-top:12px;">
+                    <div class="mission-box" id="p3-quiz-prompt">読み込み中...</div>
+                    <div class="choice-grid single-col" id="p3-quiz-opts"></div>
+                    <div class="feedback-box" id="p3-feedback"></div>
+                    <div class="btn-row" id="p3-next-row" style="display:none;">
+                        <button type="button" id="btn-to-phase4" class="btn-primary pulse-cta">📝 WAVE 4（定期試験・穴埋め計算ドリル）へ →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== フェーズ④：定期試験対策・穴埋め計算ドリル ========== -->
+        <section id="screen-phase4" class="screen">
+            <div class="mart-card">
+                <div class="phase-head">
+                    <span class="phase-tag">WAVE 04 // EXAM DRILL</span>
+                    <h2 class="phase-title">定期試験対策！シミュレーション穴埋めドリル</h2>
+                    <span class="phase-sub-badge">教科書準拠・知1／思2-2／思2-3</span>
+                </div>
+
+                <div class="talk-strip">
+                    <img src="./avatar_clerk.svg" alt="バイト店長ねこ">
+                    <div>
+                        <div class="talk-meta">🏪 バイト店長ねこ（試験対策モード）</div>
+                        <p class="talk-text">テスト本番でそのまま出る手計算ドリルだニャ！3ステージ全部クリアすると昇進試験（FINAL BOSS）が解放されるニャ！</p>
+                    </div>
+                </div>
+
+                <div class="drill-tabs">
+                    <button type="button" class="drill-tab active" data-drill="1" id="drill-tab-1">① 累積確率の計算</button>
+                    <button type="button" class="drill-tab" data-drill="2" id="drill-tab-2">② シミュレーション表</button>
+                    <button type="button" class="drill-tab" data-drill="3" id="drill-tab-3">③ 結果の考察5択</button>
+                </div>
+
+                <div class="drill-panel active" id="drill-panel-1">
+                    <div class="mission-box">
+                        🎲 <strong>ステージ1（知1）：</strong>各行の確率を上から順に足し算して、累積確率の上限値（ア〜カ）を入力しよう！（例：0.260 は 0.26 でもOK）
+                    </div>
+                    <div class="table-wrap">
+                        <table class="mart-table">
+                            <thead>
+                                <tr><th>到着間隔</th><th>中央値</th><th>度数</th><th>確率</th><th>累積確率の範囲</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0秒以上10秒未満</td><td>5秒</td><td>13</td><td>0.260</td><td>0.000 以上 <input type="number" step="0.001" id="d1-a" class="drill-input" placeholder="ア"> 未満</td></tr>
+                                <tr><td>10秒以上20秒未満</td><td>15秒</td><td>19</td><td>0.380</td><td>0.260 以上 <input type="number" step="0.001" id="d1-b" class="drill-input" placeholder="イ"> 未満</td></tr>
+                                <tr><td>20秒以上30秒未満</td><td>25秒</td><td>9</td><td>0.180</td><td>0.640 以上 <input type="number" step="0.001" id="d1-c" class="drill-input" placeholder="ウ"> 未満</td></tr>
+                                <tr><td>30秒以上40秒未満</td><td>35秒</td><td>6</td><td>0.120</td><td>0.820 以上 <input type="number" step="0.001" id="d1-d" class="drill-input" placeholder="エ"> 未満</td></tr>
+                                <tr><td>40秒以上50秒未満</td><td>45秒</td><td>2</td><td>0.040</td><td>0.940 以上 <input type="number" step="0.001" id="d1-e" class="drill-input" placeholder="オ"> 未満</td></tr>
+                                <tr><td>50秒以上60秒未満</td><td>55秒</td><td>1</td><td>0.020</td><td>0.980 以上 <input type="number" step="0.001" id="d1-f" class="drill-input" placeholder="カ"> 未満</td></tr>
+                                <tr style="background:#f1f5f9; font-weight:900;"><td>合計</td><td>-</td><td>50</td><td>1.000</td><td>-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" id="btn-check-d1" class="btn-primary">✅ ステージ1を採点する</button>
+                    </div>
+                    <div class="feedback-box" id="d1-feedback"></div>
+                </div>
+
+                <div class="drill-panel" id="drill-panel-2">
+                    <div class="mission-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                        <div>
+                            📊 <strong>ステージ2（思2-2）：</strong>レジ1台・<strong>サービス時間30秒固定</strong>、到着間隔が <code>-, 25, 35, 35, 5</code> の表を埋めよう！<br>
+                            <small>ヒント：<code>開始時刻 = max(到着時刻, 前客の終了時刻)</code> ／ <code>待ち時間 = 開始時刻 - 到着時刻</code></small>
+                        </div>
+                        <button type="button" id="btn-d2-tutor-toggle" class="btn-lime">🤝 一緒に解く（お助けガイド）</button>
+                    </div>
+
+                    <div id="d2-tutor-box" class="tutor-box" aria-live="polite">
+                        <div class="tutor-head">
+                            <span class="tutor-step-pill" id="d2-tutor-step">ステップ 1 / 14</span>
+                            <span style="font-size:0.78rem; font-weight:800; color:#1e40af;">🟦 水色＝見るセル ／ 🟨 黄色＝今埋めるセル</span>
+                            <button type="button" id="btn-d2-tutor-close" class="btn-secondary" style="padding:3px 9px; font-size:0.74rem;">✖ ガイドを閉じる</button>
+                        </div>
+                        <div class="tutor-body">
+                            <img src="./avatar_clerk.svg" alt="バイト店長ねこ">
+                            <p class="tutor-q" id="d2-tutor-q">読み込み中...</p>
+                        </div>
+                        <div class="tutor-hint-bar" id="d2-tutor-hint"></div>
+                        <div class="tutor-actions">
+                            <button type="button" id="btn-d2-tutor-check" class="btn-primary" style="padding:7px 14px; font-size:0.86rem;">✅ この1マスをチェック！</button>
+                            <button type="button" id="btn-d2-tutor-hint" class="btn-secondary" style="padding:7px 12px; font-size:0.82rem;">💡 計算の式ヒント</button>
+                            <button type="button" id="btn-d2-tutor-fill" class="btn-secondary" style="padding:7px 12px; font-size:0.82rem;">✏️ 分からない（解説を見て入れる）</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="mart-table" id="d2-table">
+                            <thead>
+                                <tr><th>客</th><th>到着間隔</th><th>到着時刻</th><th>窓口状態</th><th>開始時刻</th><th>終了時刻</th><th>待ち時間</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td><td>-</td><td id="d2-c1-arr">0</td><td>あき</td><td>0</td><td id="d2-c1-end">30</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td><td id="d2-c2-int">25</td><td id="d2-c2-arr">25</td>
+                                    <td id="d2-cell-sa"><select id="d2-sa" class="drill-select"><option value="">選択</option><option value="あき">あき</option><option value="待ち">待ち</option></select></td>
+                                    <td id="d2-cell-1"><input type="number" id="d2-1" class="drill-input" placeholder="ア"></td>
+                                    <td id="d2-cell-2"><input type="number" id="d2-2" class="drill-input" placeholder="イ"></td>
+                                    <td id="d2-c2-wait">5</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td><td id="d2-c3-int">35</td>
+                                    <td id="d2-cell-3"><input type="number" id="d2-3" class="drill-input" placeholder="ウ"></td>
+                                    <td id="d2-cell-sb"><select id="d2-sb" class="drill-select"><option value="">選択</option><option value="あき">あき</option><option value="待ち">待ち</option></select></td>
+                                    <td id="d2-c3-start">60</td><td id="d2-c3-end">90</td>
+                                    <td id="d2-cell-4"><input type="number" id="d2-4" class="drill-input" placeholder="エ"></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td><td id="d2-c4-int">35</td><td id="d2-c4-arr">95</td>
+                                    <td id="d2-cell-sc"><select id="d2-sc" class="drill-select"><option value="">選択</option><option value="あき">あき</option><option value="待ち">待ち</option></select></td>
+                                    <td id="d2-cell-5"><input type="number" id="d2-5" class="drill-input" placeholder="オ"></td>
+                                    <td id="d2-cell-6"><input type="number" id="d2-6" class="drill-input" placeholder="カ"></td>
+                                    <td id="d2-c4-wait">0</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td><td id="d2-c5-int">5</td>
+                                    <td id="d2-cell-7"><input type="number" id="d2-7" class="drill-input" placeholder="キ"></td>
+                                    <td id="d2-cell-sd"><select id="d2-sd" class="drill-select"><option value="">選択</option><option value="あき">あき</option><option value="待ち">待ち</option></select></td>
+                                    <td id="d2-cell-8"><input type="number" id="d2-8" class="drill-input" placeholder="ク"></td>
+                                    <td id="d2-cell-9"><input type="number" id="d2-9" class="drill-input" placeholder="ケ"></td>
+                                    <td id="d2-cell-10"><input type="number" id="d2-10" class="drill-input" placeholder="コ"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="drill-mini-tl" id="d2-mini-tl">
+                        <div class="drill-mini-tl-head">🕒 時間イメージ（0秒〜160秒：表を埋めるとバーが伸びて時間の流れが見えるよ！）</div>
+                        <div id="d2-tl-rows"></div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" id="btn-check-d2" class="btn-primary">✅ ステージ2をまとめて採点する</button>
+                    </div>
+                    <div class="feedback-box" id="d2-feedback"></div>
+                </div>
+
+                <div class="drill-panel" id="drill-panel-3">
+                    <div class="mission-box">
+                        ❓ <strong>ステージ3（思2-3）：</strong>ステージ2の5人シミュレーション結果について述べた次の記述①〜⑤のうち、<strong>正しいものを1つ</strong>選ぼう！
+                    </div>
+                    <div class="choice-grid single-col" id="d3-opts"></div>
+                    <div class="feedback-box" id="d3-feedback"></div>
+                    <div class="btn-row" id="p4-next-row" style="display:none;">
+                        <button type="button" id="btn-to-phase5" class="btn-primary pulse-cta">🎓 FINAL BOSS（共通テスト昇進試験8問）へ →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== フェーズ⑤：共通テスト実戦・店長昇進試験 ========== -->
+        <section id="screen-phase5" class="screen">
+            <div class="mart-card">
+                <div class="phase-head">
+                    <span class="phase-tag">FINAL WAVE // BOSS EXAM</span>
+                    <h2 class="phase-title">共通テスト実戦・シミュレーション店長昇進試験</h2>
+                    <span class="phase-sub-badge" id="p5-mode-badge">全8問・通常試験</span>
+                </div>
+
+                <div class="exam-progress-bar">
+                    <span id="exam-progress-text">第 1 問 / 全 8 問</span>
+                    <span id="exam-score-text">今回正解：0 / 8</span>
+                </div>
+
+                <div id="exam-question-area" class="exam-q-card">
+                    <span class="exam-tag" id="exam-q-tag">モデル化</span>
+                    <p class="exam-q-text" id="exam-q-text">問題文を読み込み中...</p>
+                    <div class="choice-grid single-col" id="exam-q-opts"></div>
+                    <div class="feedback-box" id="exam-q-feedback"></div>
+                    <div class="btn-row" id="exam-next-row" style="display:none;">
+                        <button type="button" id="btn-exam-next" class="btn-primary">次の問題へ →</button>
+                    </div>
+                </div>
+
+                <div id="exam-summary-area" class="exam-summary-box" style="display:none;">
+                    <div style="font-size:2rem;" id="exam-summary-icon">🏆</div>
+                    <h3 style="margin:6px 0;" id="exam-summary-title">昇進試験 完了！</h3>
+                    <p style="margin:6px 0 14px; font-weight:700;" id="exam-summary-desc"></p>
+                    <div class="btn-row" id="exam-summary-btns"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== クリア画面（CRT ALL CLEAR ＆ 経営レシート ＆ 現行あいことば維持） ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="mart-card crt-cabinet-card">
+                <div class="crt-title-marquee">
+                    <span>🏆 ALL WAVES CLEARED // CONGRATULATIONS!!</span>
+                    <span>FINAL SCORE : <strong id="clear-crt-score">000000</strong></span>
+                </div>
+
+                <div class="clear-banner-wrap">
+                    <img src="./clear_mart.svg" alt="24H まぐろマート 平和回復！">
+                </div>
+
+                <div class="title-head">
+                    <h1 id="clear-rank-title">🏆 24H まぐろマートの平和を守った！</h1>
+                    <p class="title-sub">本物の待ち行列シミュレーションでレジ2台＋フォーク並びを実現！定時で帰って寝るニャ…</p>
+                </div>
+
+                <div class="receipt-box">
+                    <div class="receipt-head">*** 24H まぐろマート 経営最適化レポート ***</div>
+                    <div class="receipt-row"><span>最適レジ構成</span><span>レジ2台 ＋ フォーク並び（1列）</span></div>
+                    <div class="receipt-row"><span>100人検証：ばらつき改善</span><span id="receipt-sd-diff">分散＆最大待ち時間を大幅削減</span></div>
+                    <div class="receipt-row"><span>定期試験ドリル（知1・思2）</span><span id="receipt-drill-status">コンプリート</span></div>
+                    <div class="receipt-row"><span>店長昇進試験（全8問）</span><span id="receipt-exam-status">合格</span></div>
+                    <div class="receipt-row receipt-total"><span>認定ランク</span><span id="receipt-rank-val">S級シミュレーション店長</span></div>
+                </div>
+
+                <!-- Google Classroom 提出用あいことば（現行そのまま維持） -->
+                <div class="passcode-card">
+                    <div class="passcode-head">📋 Google Classroomの解答欄に以下の「あいことば」を貼り付けて提出してください。</div>
+                    <div class="passcode-row">
+                        <span class="passcode-val" id="keyword-val">乱数に裏切られてちゅ〜る暴動が起きた猫</span>
+                        <button type="button" id="btn-copy-keyword" class="btn-primary">📋 合言葉をコピー</button>
+                    </div>
+                    <div class="passcode-toast" id="keyword-toast"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="btn-clear-tora" class="btn-secondary">📘 虎の巻で復習する</button>
+                    <button type="button" id="btn-clear-drill" class="btn-lime">📝 定期試験ドリルをやり直す</button>
+                    <button type="button" id="btn-replay-all" class="btn-primary">🔁 最初からもう一周する</button>
+                </div>
+                <p class="crt-credit">BGM / 効果音：Web Audio API 合成（BGM初期OFF）</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>

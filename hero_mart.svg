@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#FDE9C4"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8E3BE"/>
+      <stop offset="100%" stop-color="#E7C998"/>
+    </linearGradient>
+    <pattern id="floorTile" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 40" fill="none" stroke="#DDBB85" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- 店内壁＆床 -->
+  <rect width="960" height="360" fill="url(#bgWall)"/>
+  <rect y="360" width="960" height="180" fill="url(#floorGrad)"/>
+  <rect y="360" width="960" height="180" fill="url(#floorTile)" opacity="0.65"/>
+
+  <!-- 天井ポップストライプ（オリジナル3色：オレンジ・イエロー・ライム） -->
+  <rect x="0" y="0" width="960" height="30" fill="#F97316"/>
+  <rect x="0" y="30" width="960" height="16" fill="#FACC15"/>
+  <rect x="0" y="46" width="960" height="14" fill="#22C55E"/>
+  <line x1="0" y1="60" x2="960" y2="60" stroke="#182230" stroke-width="5"/>
+
+  <!-- 店内商品棚（左：おにぎりコーナー） -->
+  <g stroke="#182230" stroke-width="4" stroke-linejoin="round">
+    <rect x="36" y="92" width="210" height="220" rx="10" fill="#FFFFFF"/>
+    <rect x="36" y="92" width="210" height="34" rx="8" fill="#FB923C"/>
+    <line x1="36" y1="184" x2="246" y2="184" stroke-width="4"/>
+    <line x1="36" y1="246" x2="246" y2="246" stroke-width="4"/>
+    <!-- おにぎりズラリ -->
+    <g transform="translate(64,142)">
+      <polygon points="18,0 36,34 0,34" fill="#FFF"/>
+      <rect x="11" y="18" width="14" height="16" fill="#182230"/>
+    </g>
+    <g transform="translate(114,142)">
+      <polygon points="18,0 36,34 0,34" fill="#FFF"/>
+      <rect x="11" y="18" width="14" height="16" fill="#182230"/>
+    </g>
+    <g transform="translate(164,142)">
+      <polygon points="18,0 36,34 0,34" fill="#FFF"/>
+      <rect x="11" y="18" width="14" height="16" fill="#182230"/>
+    </g>
+    <!-- 2段目：お魚マークの液状おやつパウチ -->
+    <rect x="58" y="200" width="32" height="40" rx="5" fill="#38BDF8"/>
+    <ellipse cx="74" cy="222" rx="9" ry="5" fill="#FFF" stroke-width="2.5"/>
+    <rect x="104" y="200" width="32" height="40" rx="5" fill="#FB7185"/>
+    <ellipse cx="120" cy="222" rx="9" ry="5" fill="#FFF" stroke-width="2.5"/>
+    <rect x="150" y="200" width="32" height="40" rx="5" fill="#34D399"/>
+    <ellipse cx="166" cy="222" rx="9" ry="5" fill="#FFF" stroke-width="2.5"/>
+    <rect x="196" y="200" width="32" height="40" rx="5" fill="#FACC15"/>
+    <ellipse cx="212" cy="222" rx="9" ry="5" fill="#FFF" stroke-width="2.5"/>
+  </g>
+
+  <!-- 壁掛け時計＆ドリンク冷蔵ケース（右奥） -->
+  <g stroke="#182230" stroke-width="4" stroke-linejoin="round">
+    <circle cx="320" cy="128" r="34" fill="#FFF"/>
+    <circle cx="320" cy="128" r="27" fill="#FEF9C3" stroke-width="2.5"/>
+    <line x1="320" y1="128" x2="320" y2="108" stroke-linecap="round"/>
+    <line x1="320" y1="128" x2="338" y2="133" stroke="#E11D48" stroke-linecap="round"/>
+    <circle cx="320" cy="128" r="4" fill="#182230"/>
+
+    <!-- ドリンク冷蔵庫 -->
+    <rect x="690" y="88" width="236" height="236" rx="10" fill="#E0F2FE"/>
+    <rect x="690" y="88" width="236" height="32" rx="8" fill="#22C55E"/>
+    <line x1="808" y1="120" x2="808" y2="324"/>
+    <line x1="690" y1="190" x2="926" y2="190"/>
+    <line x1="690" y1="256" x2="926" y2="256"/>
+    <!-- ペットボトル群 -->
+    <rect x="708" y="144" width="20" height="42" rx="4" fill="#F97316"/>
+    <rect x="738" y="144" width="20" height="42" rx="4" fill="#38BDF8"/>
+    <rect x="768" y="144" width="20" height="42" rx="4" fill="#4ADE80"/>
+    <rect x="826" y="144" width="20" height="42" rx="4" fill="#FACC15"/>
+    <rect x="856" y="144" width="20" height="42" rx="4" fill="#F472B6"/>
+    <rect x="886" y="144" width="20" height="42" rx="4" fill="#38BDF8"/>
+  </g>
+
+  <!-- 後ろの行列：チルペンギン -->
+  <g transform="translate(808, 224)" stroke="#182230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="52" cy="118" rx="44" ry="62" fill="#3B82F6"/>
+    <ellipse cx="52" cy="128" rx="29" ry="44" fill="#FFFFFF" stroke-width="3.5"/>
+    <!-- 羽 -->
+    <ellipse cx="10" cy="112" rx="13" ry="28" transform="rotate(18 10 112)" fill="#2563EB"/>
+    <ellipse cx="94" cy="112" rx="13" ry="28" transform="rotate(-18 94 112)" fill="#2563EB"/>
+    <!-- 眠そうな目とくちばし -->
+    <circle cx="38" cy="86" r="11" fill="#FFF" stroke-width="3.5"/>
+    <circle cx="66" cy="86" r="11" fill="#FFF" stroke-width="3.5"/>
+    <line x1="27" y1="84" x2="49" y2="84" stroke-width="4"/>
+    <line x1="55" y1="84" x2="77" y2="84" stroke-width="4"/>
+    <circle cx="38" cy="89" r="2.5" fill="#182230"/>
+    <circle cx="66" cy="89" r="2.5" fill="#182230"/>
+    <polygon points="44,98 60,98 52,110" fill="#FACC15" stroke-width="3.5"/>
+    <!-- アイスドリンク -->
+    <rect x="-12" y="106" width="24" height="32" rx="4" fill="#67E8F9" stroke-width="3.5"/>
+    <line x1="0" y1="106" x2="5" y2="88" stroke="#E11D48" stroke-width="4"/>
+  </g>
+
+  <!-- 行列中盤：ボクバナナ大家族（大・中・小の3体） -->
+  <g stroke="#182230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- バナナ大 -->
+    <g transform="translate(650, 152)">
+      <path d="M 48 16 C 95 45, 98 155, 62 230 C 44 242, 18 232, 24 202 C 42 140, 38 72, 20 34 Z" fill="#FDE047"/>
+      <rect x="26" y="4" width="22" height="18" rx="4" fill="#854D0E" transform="rotate(-18 37 13)"/>
+      <!-- 虚無目 -->
+      <circle cx="48" cy="86" r="12" fill="#FFF" stroke-width="3.5"/>
+      <circle cx="72" cy="84" r="12" fill="#FFF" stroke-width="3.5"/>
+      <circle cx="48" cy="86" r="2.6" fill="#182230"/>
+      <circle cx="72" cy="84" r="2.6" fill="#182230"/>
+      <line x1="52" y1="108" x2="70" y2="108" stroke-width="4"/>
+      <!-- 細い腕 -->
+      <path d="M 32 128 L 8 112" stroke-width="5"/>
+      <path d="M 84 128 L 106 116" stroke-width="5"/>
+    </g>
+    <!-- バナナ中 -->
+    <g transform="translate(724, 212) scale(0.75)">
+      <path d="M 48 16 C 95 45, 98 155, 62 230 C 44 242, 18 232, 24 202 C 42 140, 38 72, 20 34 Z" fill="#FACC15"/>
+      <rect x="26" y="4" width="22" height="18" rx="4" fill="#854D0E" transform="rotate(-18 37 13)"/>
+      <circle cx="48" cy="86" r="12" fill="#FFF" stroke-width="4"/>
+      <circle cx="72" cy="84" r="12" fill="#FFF" stroke-width="4"/>
+      <circle cx="48" cy="86" r="2.8" fill="#182230"/>
+      <circle cx="72" cy="84" r="2.8" fill="#182230"/>
+      <line x1="52" y1="108" x2="70" y2="108" stroke-width="4.5"/>
+    </g>
+    <!-- バナナ小 -->
+    <g transform="translate(612, 258) scale(0.56)">
+      <path d="M 48 16 C 95 45, 98 155, 62 230 C 44 242, 18 232, 24 202 C 42 140, 38 72, 20 34 Z" fill="#FEF08A"/>
+      <rect x="26" y="4" width="22" height="18" rx="4" fill="#854D0E" transform="rotate(-18 37 13)"/>
+      <circle cx="48" cy="86" r="13" fill="#FFF" stroke-width="5"/>
+      <circle cx="72" cy="84" r="13" fill="#FFF" stroke-width="5"/>
+      <circle cx="48" cy="86" r="3.2" fill="#182230"/>
+      <circle cx="72" cy="84" r="3.2" fill="#182230"/>
+      <circle cx="60" cy="110" r="5" fill="#182230"/>
+    </g>
+  </g>
+
+  <!-- 行列先頭：ふてぶてしいムッチリ大御所・常連ボス白猫 -->
+  <g transform="translate(430, 142)" stroke="#182230" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ムッチリ体＋エメラルド＆金カーディガン -->
+    <ellipse cx="115" cy="252" rx="108" ry="118" fill="#059669"/>
+    <path d="M 88 164 L 115 245 L 142 164 Z" fill="#FFFFFF"/>
+    <path d="M 82 168 L 108 258 L 122 258 L 148 168" fill="none" stroke="#FACC15" stroke-width="8"/>
+    <!-- 腕組み -->
+    <path d="M 28 242 C 22 284, 108 292, 165 268 C 194 256, 206 232, 194 218 C 174 202, 118 230, 62 230 Z" fill="#10B981"/>
+    <ellipse cx="164" cy="252" rx="22" ry="16" fill="#FFFFFF"/>
+    <ellipse cx="64" cy="256" rx="22" ry="15" fill="#FFFFFF"/>
+    <!-- ムッチリ白猫ヘッド＆耳 -->
+    <polygon points="48,88 38,24 92,58" fill="#FFFFFF"/>
+    <polygon points="55,74 49,40 80,58" fill="#FDA4AF" stroke-width="3.5"/>
+    <polygon points="182,88 192,24 138,58" fill="#FFFFFF"/>
+    <polygon points="175,74 181,40 150,58" fill="#FDA4AF" stroke-width="3.5"/>
+    <ellipse cx="115" cy="114" rx="84" ry="70" fill="#FFFFFF"/>
+    <!-- 二重アゴ -->
+    <path d="M 78 162 Q 115 182 152 162" fill="none" stroke-width="4.5"/>
+    <!-- ふてぶてしい半目＆太眉＆ニヤリ口 -->
+    <path d="M 58 84 L 96 92" stroke-width="6"/>
+    <path d="M 172 84 L 134 92" stroke-width="6"/>
+    <ellipse cx="80" cy="108" rx="18" ry="13" fill="#FFF" stroke-width="4.5"/>
+    <ellipse cx="150" cy="108" rx="18" ry="13" fill="#FFF" stroke-width="4.5"/>
+    <path d="M 62 104 L 98 104 L 98 92 L 62 92 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M 132 104 L 168 104 L 168 92 L 132 92 Z" fill="#FFFFFF" stroke="none"/>
+    <line x1="60" y1="103" x2="99" y2="106" stroke-width="5"/>
+    <line x1="170" y1="103" x2="131" y2="106" stroke-width="5"/>
+    <circle cx="77" cy="111" r="5" fill="#182230"/>
+    <circle cx="147" cy="111" r="5" fill="#182230"/>
+    <!-- 鼻とふてぶてしいニヤリ -->
+    <polygon points="108,122 122,122 115,131" fill="#FB7185" stroke-width="3.5"/>
+    <path d="M 92 141 Q 115 152 146 136" fill="none" stroke-width="4.5"/>
+    <!-- イライラ青筋マーク -->
+    <g stroke="#E11D48" stroke-width="5" transform="translate(178, 36)">
+      <path d="M 0 10 Q 10 10 10 0"/>
+      <path d="M 18 0 Q 18 10 28 10"/>
+      <path d="M 0 22 Q 10 22 10 32"/>
+      <path d="M 28 22 Q 18 22 18 32"/>
+    </g>
+    <!-- 買い物カゴ（山盛りおにぎり＆お魚パウチ） -->
+    <g transform="translate(-44, 248)">
+      <polygon points="22,18 52,0 76,26" fill="#FFFFFF" stroke-width="4"/>
+      <rect x="44" y="14" width="16" height="12" fill="#182230" stroke="none"/>
+      <polygon points="62,22 92,2 116,28" fill="#FFFFFF" stroke-width="4"/>
+      <rect x="82" y="16" width="16" height="12" fill="#182230" stroke="none"/>
+      <rect x="108" y="-4" width="32" height="44" rx="5" fill="#38BDF8" stroke-width="4" transform="rotate(14 124 18)"/>
+      <polygon points="0,24 148,24 134,94 14,94" fill="#FACC15" stroke-width="5"/>
+      <line x1="22" y1="48" x2="128" y2="48" stroke-width="3.5"/>
+      <line x1="28" y1="70" x2="122" y2="70" stroke-width="3.5"/>
+    </g>
+  </g>
+
+  <!-- 左手前：レジカウンター＆脱力虚無のバイト店長トラ猫 -->
+  <g stroke="#182230" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- バイト店長トラ猫 -->
+    <g transform="translate(92, 134)">
+      <!-- 体＆オレンジエプロン -->
+      <path d="M 38 192 C 30 232, 34 295, 42 320 L 210 320 C 216 290, 214 230, 198 192 Z" fill="#C99B6B"/>
+      <path d="M 62 204 L 182 204 L 194 320 L 52 320 Z" fill="#F97316"/>
+      <rect x="132" y="226" width="38" height="22" rx="4" fill="#FFFFFF" stroke-width="3.5"/>
+      <!-- 耳＆頭 -->
+      <polygon points="56,92 44,24 102,58" fill="#C99B6B"/>
+      <polygon points="62,78 56,42 88,60" fill="#FDA4AF" stroke-width="3.5"/>
+      <polygon points="188,92 202,26 144,58" fill="#C99B6B"/>
+      <polygon points="182,78 190,42 158,60" fill="#FDA4AF" stroke-width="3.5"/>
+      <ellipse cx="122" cy="124" rx="82" ry="70" fill="#C99B6B"/>
+      <!-- トラ縞 -->
+      <path d="M 110 56 L 112 80 M 124 54 L 124 84 M 138 56 L 136 80" stroke="#78502C" stroke-width="6"/>
+      <path d="M 46 118 L 66 120 M 48 134 L 66 134 M 178 118 L 198 120 M 178 134 L 196 134" stroke="#78502C" stroke-width="5"/>
+      <!-- 斜めにズレたライム色サンバイザー -->
+      <g transform="rotate(-8 122 66)">
+        <path d="M 52 72 Q 122 44 196 72 L 190 92 Q 122 68 58 92 Z" fill="#22C55E"/>
+        <path d="M 44 82 Q 122 62 206 88 Q 122 106 44 82 Z" fill="#16A34A"/>
+      </g>
+      <!-- 白目に極小の黒目（看板の脱力虚無顔！） -->
+      <circle cx="88" cy="126" r="24" fill="#FFFFFF" stroke-width="4.5"/>
+      <circle cx="156" cy="126" r="24" fill="#FFFFFF" stroke-width="4.5"/>
+      <circle cx="88" cy="126" r="4" fill="#182230"/>
+      <circle cx="156" cy="126" r="4" fill="#182230"/>
+      <!-- 疲労クマ＆汗マーク -->
+      <path d="M 70 152 Q 88 160 106 152" fill="none" stroke="#9A3412" stroke-width="3.5" opacity="0.6"/>
+      <path d="M 138 152 Q 156 160 174 152" fill="none" stroke="#9A3412" stroke-width="3.5" opacity="0.6"/>
+      <path d="M 192 98 C 204 116, 204 128, 192 128 C 180 128, 180 116, 192 98 Z" fill="#38BDF8" stroke-width="3.5"/>
+      <!-- 鼻＆1本前歯 -->
+      <polygon points="116,144 128,144 122,152" fill="#FB7185" stroke-width="3.5"/>
+      <path d="M 104 166 Q 122 158 140 166" fill="none" stroke-width="4"/>
+      <rect x="117" y="162" width="11" height="12" rx="2" fill="#FFFFFF" stroke-width="3.5"/>
+      <!-- スキャナー持つ手 -->
+      <ellipse cx="212" cy="236" rx="24" ry="20" fill="#C99B6B"/>
+      <path d="M 218 224 L 254 202 L 268 218 L 236 244 Z" fill="#334155" stroke-width="4.5"/>
+      <line x1="262" y1="208" x2="292" y2="196" stroke="#E11D48" stroke-width="4" stroke-dasharray="6,6"/>
+    </g>
+
+    <!-- 手前のレジカウンター＆POS端末 -->
+    <rect x="0" y="388" width="440" height="152" fill="#FFFDF7"/>
+    <rect x="0" y="388" width="440" height="24" fill="#F97316"/>
+    <rect x="0" y="412" width="440" height="12" fill="#22C55E"/>
+    <!-- POSレジ本体 -->
+    <g transform="translate(28, 302)">
+      <rect x="0" y="20" width="112" height="70" rx="8" fill="#334155"/>
+      <rect x="12" y="30" width="88" height="36" rx="4" fill="#0F172A" stroke-width="3"/>
+      <rect x="20" y="38" width="44" height="8" fill="#4ADE80" stroke="none"/>
+      <rect x="20" y="52" width="68" height="6" fill="#FACC15" stroke="none"/>
+      <rect x="18" y="84" width="76" height="12" fill="#94A3B8" stroke-width="3.5"/>
+      <!-- レシート飛び出し -->
+      <path d="M 78 20 L 82 -14 L 116 -10 L 110 20 Z" fill="#FFFFFF" stroke-width="3.5"/>
+      <line x1="87" y1="-2" x2="108" y2="0" stroke-width="2.5"/>
+      <line x1="86" y1="8" x2="104" y2="10" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>
+

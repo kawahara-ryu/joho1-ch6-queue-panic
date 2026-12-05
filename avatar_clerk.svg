@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="clerkBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#clerkBg)"/>
+  <!-- ポップ集中線 -->
+  <g stroke="#FFFFFF" stroke-width="6" opacity="0.45">
+    <line x1="200" y1="200" x2="20" y2="10"/>
+    <line x1="200" y1="200" x2="140" y2="0"/>
+    <line x1="200" y1="200" x2="270" y2="0"/>
+    <line x1="200" y1="200" x2="395" y2="40"/>
+    <line x1="200" y1="200" x2="400" y2="190"/>
+    <line x1="200" y1="200" x2="0" y2="180"/>
+    <line x1="200" y1="200" x2="390" y2="330"/>
+    <line x1="200" y1="200" x2="10" y2="330"/>
+  </g>
+  <!-- バイト店長トラ猫 -->
+  <g stroke="#182230" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 肩とオレンジエプロン -->
+    <path d="M 78 398 C 82 325, 118 286, 200 286 C 282 286, 318 325, 322 398 Z" fill="#C99B6B"/>
+    <path d="M 116 302 L 284 302 L 302 398 L 98 398 Z" fill="#F97316"/>
+    <rect x="218" y="330" width="54" height="30" rx="6" fill="#FFFFFF" stroke-width="5"/>
+    <!-- 耳 -->
+    <polygon points="104,162 86,62 168,112" fill="#C99B6B"/>
+    <polygon points="113,142 103,86 150,114" fill="#FDA4AF" stroke-width="5"/>
+    <polygon points="296,162 314,62 232,112" fill="#C99B6B"/>
+    <polygon points="287,142 297,86 250,114" fill="#FDA4AF" stroke-width="5"/>
+    <!-- 顔 -->
+    <ellipse cx="200" cy="204" rx="116" ry="96" fill="#C99B6B"/>
+    <!-- トラ縞 -->
+    <path d="M 182 110 L 185 144 M 200 108 L 200 148 M 218 110 L 215 144" stroke="#78502C" stroke-width="8"/>
+    <path d="M 92 198 L 118 202 M 94 220 L 118 220 M 282 202 L 308 198 M 282 220 L 306 220" stroke="#78502C" stroke-width="7"/>
+    <!-- ズレたライムサンバイザー -->
+    <g transform="rotate(-7 200 116)">
+      <path d="M 102 126 Q 200 84 298 126 L 290 156 Q 200 120 110 156 Z" fill="#22C55E"/>
+      <path d="M 88 140 Q 200 110 314 146 Q 200 176 88 140 Z" fill="#16A34A"/>
+    </g>
+    <!-- 巨大な白目＋極小の黒目 -->
+    <circle cx="152" cy="208" r="34" fill="#FFFFFF" stroke-width="6"/>
+    <circle cx="248" cy="208" r="34" fill="#FFFFFF" stroke-width="6"/>
+    <circle cx="152" cy="208" r="5.5" fill="#182230"/>
+    <circle cx="248" cy="208" r="5.5" fill="#182230"/>
+    <!-- クマと汗 -->
+    <path d="M 126 246 Q 152 258 178 246" fill="none" stroke="#9A3412" stroke-width="5" opacity="0.55"/>
+    <path d="M 222 246 Q 248 258 274 246" fill="none" stroke="#9A3412" stroke-width="5" opacity="0.55"/>
+    <path d="M 304 166 C 324 196, 324 214, 304 214 C 284 214, 284 196, 304 166 Z" fill="#38BDF8" stroke-width="5"/>
+    <!-- 鼻＆一本前歯 -->
+    <polygon points="190,234 210,234 200,246" fill="#FB7185" stroke-width="5"/>
+    <path d="M 174 266 Q 200 254 226 266" fill="none" stroke-width="6"/>
+    <rect x="192" y="261" width="16" height="17" rx="3" fill="#FFFFFF" stroke-width="5"/>
+    <!-- バーコードスキャナー -->
+    <path d="M 294 316 L 348 272 L 372 296 L 320 344 Z" fill="#334155" stroke-width="6"/>
+    <line x1="358" y1="278" x2="388" y2="256" stroke="#E11D48" stroke-width="6"/>
+  </g>
+</svg>
+

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bossBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bossBg)"/>
+  <!-- コミック集中線 -->
+  <g stroke="#FFFFFF" stroke-width="7" opacity="0.35">
+    <line x1="200" y1="200" x2="0" y2="40"/>
+    <line x1="200" y1="200" x2="110" y2="0"/>
+    <line x1="200" y1="200" x2="290" y2="0"/>
+    <line x1="200" y1="200" x2="400" y2="60"/>
+    <line x1="200" y1="200" x2="400" y2="230"/>
+    <line x1="200" y1="200" x2="0" y2="240"/>
+  </g>
+  <!-- ふてぶてしいムッチリ常連ボス白猫 -->
+  <g stroke="#182230" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ムッチリボディ＆カーディガン -->
+    <ellipse cx="200" cy="368" rx="158" ry="126" fill="#059669"/>
+    <path d="M 162 272 L 200 356 L 238 272 Z" fill="#FFFFFF"/>
+    <path d="M 154 276 L 190 368 L 210 368 L 246 276" fill="none" stroke="#FACC15" stroke-width="10"/>
+    <!-- 腕組み -->
+    <path d="M 74 342 C 66 392, 186 402, 276 374 C 318 360, 330 330, 314 312 C 284 290, 206 326, 124 326 Z" fill="#10B981"/>
+    <ellipse cx="272" cy="356" rx="30" ry="20" fill="#FFFFFF"/>
+    <ellipse cx="128" cy="360" rx="30" ry="20" fill="#FFFFFF"/>
+    <!-- 耳 -->
+    <polygon points="104,158 88,58 168,108" fill="#FFFFFF"/>
+    <polygon points="113,138 105,84 150,112" fill="#FDA4AF" stroke-width="5"/>
+    <polygon points="296,158 312,58 232,108" fill="#FFFFFF"/>
+    <polygon points="287,138 295,84 250,112" fill="#FDA4AF" stroke-width="5"/>
+    <!-- 丸々ムッチリ顔 -->
+    <ellipse cx="200" cy="196" rx="124" ry="102" fill="#FFFFFF"/>
+    <!-- 二重アゴ -->
+    <path d="M 142 268 Q 200 296 258 268" fill="none" stroke-width="6"/>
+    <!-- ふてぶてしい太眉＆半目 -->
+    <path d="M 118 150 L 176 164" stroke-width="9"/>
+    <path d="M 282 150 L 224 164" stroke-width="9"/>
+    <ellipse cx="148" cy="190" rx="28" ry="20" fill="#FFFFFF" stroke-width="6"/>
+    <ellipse cx="252" cy="190" rx="28" ry="20" fill="#FFFFFF" stroke-width="6"/>
+    <rect x="116" y="164" width="64" height="20" fill="#FFFFFF" stroke="none"/>
+    <rect x="220" y="164" width="64" height="20" fill="#FFFFFF" stroke="none"/>
+    <line x1="118" y1="184" x2="178" y2="188" stroke-width="7"/>
+    <line x1="282" y1="184" x2="222" y2="188" stroke-width="7"/>
+    <circle cx="144" cy="195" r="7.5" fill="#182230"/>
+    <circle cx="248" cy="195" r="7.5" fill="#182230"/>
+    <!-- 鼻＆ニヤリ口 -->
+    <polygon points="190,212 210,212 200,224" fill="#FB7185" stroke-width="5"/>
+    <path d="M 164 238 Q 200 256 246 230" fill="none" stroke-width="6.5"/>
+    <!-- ヒゲ -->
+    <path d="M 88 214 L 122 218 M 88 232 L 122 230 M 278 218 L 312 214 M 278 230 L 312 232" stroke-width="4.5"/>
+    <!-- イライラマーク -->
+    <g stroke="#E11D48" stroke-width="7" transform="translate(310, 68)">
+      <path d="M 0 14 Q 14 14 14 0"/>
+      <path d="M 26 0 Q 26 14 40 14"/>
+      <path d="M 0 32 Q 14 32 14 46"/>
+      <path d="M 40 32 Q 26 32 26 46"/>
+    </g>
+  </g>
+</svg>
+
