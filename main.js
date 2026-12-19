@@ -1821,6 +1821,84 @@
         renderExamQ();
     }
 
+    function buildExamVisual(qIdx) {
+        if (qIdx === 0) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="確定的モデルと確率的モデルの比較図">
+                <rect x="14" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="37" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">確定的モデル</text><text x="137" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">同じ条件なら毎回同じ結果</text>
+                <rect x="280" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/>
+                <text x="403" y="37" font-size="11.5" font-weight="900" fill="#F9A8D4" text-anchor="middle">確率的モデル（乱数）</text><text x="403" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">来店間隔が毎回ゆらぐ</text>
+            </svg>`;
+        }
+        if (qIdx === 1) {
+            return `<svg viewBox="0 0 540 86" role="img" aria-label="一様乱数の範囲変換パイプライン図">
+                <rect x="12" y="20" width="118" height="44" rx="7" fill="#1E293B" stroke="#38BDF8"/><text x="71" y="46" font-size="11" font-weight="900" fill="#7DD3FC" text-anchor="middle">0 ≦ r ＜ 1</text>
+                <text x="146" y="46" font-size="11" fill="#FACC15" text-anchor="middle">×50→</text>
+                <rect x="164" y="20" width="118" height="44" rx="7" fill="#1E293B" stroke="#22C55E"/><text x="223" y="46" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">0 ≦ x ＜ 50</text>
+                <text x="298" y="46" font-size="11" fill="#FACC15" text-anchor="middle">+60→</text>
+                <rect x="316" y="20" width="118" height="44" rx="7" fill="#1E293B" stroke="#FACC15"/><text x="375" y="46" font-size="11" font-weight="900" fill="#FEF08A" text-anchor="middle">60 ≦ y ＜ 110</text>
+                <text x="454" y="46" font-size="11" fill="#F472B6" text-anchor="middle">floor→</text>
+                <rect x="472" y="20" width="56" height="44" rx="7" fill="#4A044E" stroke="#F472B6"/><text x="500" y="46" font-size="10.5" font-weight="900" fill="#FFF" text-anchor="middle">整数</text>
+            </svg>`;
+        }
+        if (qIdx === 2) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="累積確率表の境界判定数直線図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">累積確率バー（未満 vs 以上 の境界チェック）</text>
+                <rect x="20" y="34" width="180" height="26" fill="#0284C7" stroke="#FFF" stroke-width="1.5"/><text x="110" y="51" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">15秒 (0.050〜0.260未満)</text>
+                <rect x="200" y="34" width="320" height="26" fill="#16A34A" stroke="#FFF" stroke-width="1.5"/><text x="360" y="51" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">30秒 (0.260以上〜0.640未満)</text>
+                <line x1="200" y1="22" x2="200" y2="74" stroke="#FACC15" stroke-width="2.5"/>
+                <text x="200" y="87" font-size="10.5" font-weight="900" fill="#FEF08A" text-anchor="middle">▲ R = 0.260（ちょうど境界）</text>
+            </svg>`;
+        }
+        if (qIdx === 3) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="客kの到着時刻Aと前客終了時刻Eのタイムライン">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">サービス開始時刻のルール（どちらの時刻まで待つ？）</text>
+                <line x1="28" y1="54" x2="512" y2="54" stroke="#64748B" stroke-width="2"/>
+                <rect x="44" y="32" width="190" height="20" rx="4" fill="#38BDF8"/><text x="139" y="46" font-size="10" font-weight="900" fill="#03060C" text-anchor="middle">前客サービス中（終了 E）</text>
+                <circle cx="150" cy="54" r="5" fill="#FACC15"/><text x="150" y="72" font-size="9.5" fill="#FEF08A" text-anchor="middle">客k到着 A (Eより早い)</text>
+                <circle cx="234" cy="54" r="5" fill="#F472B6"/><text x="242" y="72" font-size="9.5" fill="#F9A8D4" text-anchor="middle">前客終了 E</text>
+                <rect x="234" y="32" width="180" height="20" rx="4" fill="#22C55E"/><text x="324" y="46" font-size="10" font-weight="900" fill="#03060C" text-anchor="middle">客kサービス開始 →</text>
+            </svg>`;
+        }
+        if (qIdx === 4) {
+            return `<svg viewBox="0 0 540 104" role="img" aria-label="ガントチャートと時刻tでの待ち人数">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">ガントチャート（緑＝待ち / 白＝レジ対応）</text>
+                <rect x="60" y="28" width="100" height="14" fill="#FFFFFF"/><text x="48" y="39" font-size="9.5" fill="#E2E8F0" text-anchor="end">客1</text>
+                <rect x="85" y="46" width="75" height="14" fill="#22C55E"/><rect x="160" y="46" width="90" height="14" fill="#FFFFFF"/><text x="48" y="57" font-size="9.5" fill="#E2E8F0" text-anchor="end">客2</text>
+                <rect x="115" y="64" width="135" height="14" fill="#22C55E"/><rect x="250" y="64" width="80" height="14" fill="#FFFFFF"/><text x="48" y="75" font-size="9.5" fill="#E2E8F0" text-anchor="end">客3</text>
+                <line x1="140" y1="24" x2="140" y2="88" stroke="#FACC15" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="140" y="99" font-size="10" font-weight="900" fill="#FEF08A" text-anchor="middle">時刻 t（緑が何本？）</text>
+            </svg>`;
+        }
+        if (qIdx === 5) {
+            return `<svg viewBox="0 0 540 96" role="img" aria-label="並列並びとフォーク並びの2レーン図">
+                <rect x="14" y="12" width="246" height="72" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="29" font-size="11" font-weight="900" fill="#7DD3FC" text-anchor="middle">並列並び（レジ別に列）</text>
+                <text x="137" y="49" font-size="10" fill="#E2E8F0" text-anchor="middle">○○○ → [レジ1]</text>
+                <text x="137" y="67" font-size="10" fill="#E2E8F0" text-anchor="middle">○　　 → [レジ2]</text>
+                <rect x="280" y="12" width="246" height="72" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="29" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">フォーク並び（1列から分岐）</text>
+                <text x="403" y="57" font-size="10" fill="#E2E8F0" text-anchor="middle">○○○○ → 空いた[レジ1/2]</text>
+            </svg>`;
+        }
+        if (qIdx === 6) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="フォーク並びでレジ移動5秒を追加したモデル図">
+                <rect x="18" y="24" width="150" height="40" rx="6" fill="#38BDF8"/><text x="93" y="48" font-size="10.5" font-weight="900" fill="#03060C" text-anchor="middle">前客のレジ終了 (E)</text>
+                <text x="184" y="48" font-size="12" font-weight="900" fill="#FACC15" text-anchor="middle">＋</text>
+                <rect x="200" y="24" width="120" height="40" rx="6" fill="#FACC15"/><text x="260" y="48" font-size="10.5" font-weight="900" fill="#03060C" text-anchor="middle">移動時間 (5秒)</text>
+                <text x="336" y="48" font-size="12" font-weight="900" fill="#22C55E" text-anchor="middle">→</text>
+                <rect x="352" y="24" width="170" height="40" rx="6" fill="#064E3B" stroke="#22C55E" stroke-width="1.8"/><text x="437" y="48" font-size="10.5" font-weight="900" fill="#86EFAC" text-anchor="middle">次客の開始可能時刻</text>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 100" role="img" aria-label="レジ台数と待ち時間およびコストのトレードオフ図">
+            <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">レジ台数と「待ち時間」「コスト」のバランス</text>
+            <line x1="40" y1="76" x2="500" y2="76" stroke="#64748B" stroke-width="1.5"/>
+            <polyline points="90,26 270,58 450,64" fill="none" stroke="#22D3EE" stroke-width="3"/><text x="458" y="61" font-size="10" font-weight="800" fill="#7DD3FC">待ち時間</text>
+            <polyline points="90,68 270,50 450,30" fill="none" stroke="#F472B6" stroke-width="3"/><text x="458" y="29" font-size="10" font-weight="800" fill="#F9A8D4">コスト</text>
+            <text x="90" y="92" font-size="10" fill="#CBD5E1" text-anchor="middle">1台</text><text x="270" y="92" font-size="10" font-weight="900" fill="#FEF08A" text-anchor="middle">2台</text><text x="450" y="92" font-size="10" fill="#CBD5E1" text-anchor="middle">3台</text>
+        </svg>`;
+    }
+
     function renderExamQ() {
         const qIdx = exam.queue[exam.pos];
         const q = EXAM_QUESTIONS[qIdx];
@@ -1831,6 +1909,17 @@
         setText('exam-score-text', `今回正解：${exam.correctInRun} / ${exam.queue.length}`);
         setText('exam-q-tag', `Q${qIdx + 1}：${q.tag}`);
         setText('exam-q-text', q.text);
+        const qTextEl = $id('exam-q-text');
+        if (qTextEl && qTextEl.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qTextEl.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(qIdx);
+        }
         hideFeedback('exam-q-feedback');
 
         const nr = $id('exam-next-row');
